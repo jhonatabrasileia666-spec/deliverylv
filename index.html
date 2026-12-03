@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="lv-updates-build" content="20261203-combo-romeu-julieta-v1">
+  <meta name="lv-updates-build" content="20261203-combo-banana-chocolate-v2">
   <script src="./lv-updates.js?v=20261016-atualizacao-por-evento-v1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#11100f">
@@ -653,7 +653,7 @@
         if(item.sizeName)payload.size=item.sizeName;
         if(category==='pizzas'&&Array.isArray(item.flavors)&&item.flavors.length)payload.flavors=item.flavors.map(flavor=>flavor.id);
         if(item.comboPizza){
-          if(!['Prestígio','Chocolate com Granulado','Banana Frita com Queijo','Romeu e Julieta'].includes(item.smallSweet))throw new Error('Atualize o cardápio e escolha o sabor doce da pizza pequena do combo');
+          if(!['Prestígio','Chocolate com Granulado','Banana Frita com Queijo','Romeu e Julieta','Banana Frita com Chocolate'].includes(item.smallSweet))throw new Error('Atualize o cardápio e escolha o sabor doce da pizza pequena do combo');
           payload.combo_pizza_flavors={grande:(item.flavors||[]).map(flavor=>flavor.id),pequena_doce:item.smallSweet};
           if(item.drink)payload.combo_drink_id=item.drink.id;
         }
@@ -1074,7 +1074,7 @@
 </script>
 
 <script src="./combo-flavors.js?v=20261001-combo-carne-seca-house-number-v1"></script>
-<script src="./lv-pizza-combo.js?v=20261203-combo-romeu-julieta-v1"></script>
+<script src="./lv-pizza-combo.js?v=20261203-combo-banana-chocolate-v2"></script>
 <script src="./lv-duas-grandes-combo.js?v=20261122-tres-porcos-v2"></script>\n<script id="lv-relampago">(function installRelampago(){
   const kind='relampago_grande';
   const isPromo=p=>p?.combo_kind===kind;
