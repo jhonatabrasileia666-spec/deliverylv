@@ -1,5 +1,5 @@
 (function installLvPizzaCombo(){
-  const sweetFlavors = ['Prestígio','Chocolate com Granulado','Banana Frita com Queijo','Romeu e Julieta'];
+  const sweetFlavors = ['Prestígio','Chocolate com Granulado','Banana Frita com Queijo','Romeu e Julieta','Banana Frita com Chocolate'];
   const isCombo = product => product && product.combo_kind === 'grande_pequena_choco_morango';
   const isComboItem = item => Boolean(item && item.comboPizza);
   const oldOpenProduct = openProduct;
