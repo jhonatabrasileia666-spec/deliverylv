@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="lv-updates-build" content="20261203-combo-bordas-v3">
+  <meta name="lv-updates-build" content="20261205-combo-chocolate-v1">
   <script src="./lv-updates.js?v=20261016-atualizacao-por-evento-v1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#11100f">
@@ -363,7 +363,7 @@
       return name!=='combo esfirras'&&name!=='unidade';
     })
     .sort((a,b)=>Number(a.sort_order||0)-Number(b.sort_order||0)||String(a.name||'').localeCompare(String(b.name||''),'pt-BR'));
-  const comboFlavorPremium=product=>categorySlugFor(product)==='esfirras'&&normalizeProductName(product?.name)==='carne seca'?10:0;
+  const comboFlavorPremium=product=>{if(categorySlugFor(product)!=='esfirras')return 0;const name=normalizeProductName(product?.name);return name==='carne seca'?10:['banana frita com chocolate','chocolate granulado','prestigio'].includes(name)?2:0;};
   const comboFlavorNote=item=>Array.isArray(item?.comboFlavors)&&item.comboFlavors.length
     ? `Sabores do combo: ${item.comboFlavors.map(flavor=>flavor.name).join(' / ')}`
     : '';
